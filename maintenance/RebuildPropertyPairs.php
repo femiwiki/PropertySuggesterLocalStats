@@ -4,7 +4,6 @@ namespace MediaWiki\Extension\PropertySuggesterLocalStats\Maintenance;
 
 use MediaWiki\Extension\PropertySuggesterLocalStats\RebuildJob;
 use MediaWiki\Extension\PropertySuggesterLocalStats\TableBuilder;
-use MediaWiki\JobQueue\JobSpecification;
 use MediaWiki\Maintenance\Maintenance;
 
 // @codeCoverageIgnoreStart
@@ -32,9 +31,7 @@ class RebuildPropertyPairs extends Maintenance {
 	public function execute() {
 		$services = $this->getServiceContainer();
 		if ( $this->hasOption( 'queue' ) ) {
-			$services->getJobQueueGroup()->push(
-				new JobSpecification( RebuildJob::TYPE, [], [ 'removeDuplicates' => true ] )
-			);
+			$services->getJobQueueGroup()->push( new RebuildJob() );
 			$this->output( "Queued a rebuild.\n" );
 			return;
 		}

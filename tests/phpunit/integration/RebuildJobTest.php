@@ -12,12 +12,6 @@ use MediaWikiIntegrationTestCase;
  */
 class RebuildJobTest extends MediaWikiIntegrationTestCase {
 
-	private function newJob(): RebuildJob {
-		$job = $this->getServiceContainer()->getJobFactory()->newJob( RebuildJob::TYPE );
-		$this->assertInstanceOf( RebuildJob::class, $job );
-		return $job;
-	}
-
 	public function testRun() {
 		$this->getDb()->newInsertQueryBuilder()
 			->insertInto( 'wbs_propertypairs' )
@@ -25,7 +19,7 @@ class RebuildJobTest extends MediaWikiIntegrationTestCase {
 			->caller( __METHOD__ )
 			->execute();
 
-		$this->assertTrue( $this->newJob()->run() );
+		$this->assertTrue( ( new RebuildJob() )->run() );
 		$this->newSelectQueryBuilder()
 			->select( 'COUNT(*)' )
 			->from( 'wbs_propertypairs' )
@@ -33,7 +27,7 @@ class RebuildJobTest extends MediaWikiIntegrationTestCase {
 	}
 
 	public function testRemovesDuplicates() {
-		$this->assertTrue( $this->newJob()->ignoreDuplicates() );
+		$this->assertTrue( ( new RebuildJob() )->ignoreDuplicates() );
 	}
 
 }

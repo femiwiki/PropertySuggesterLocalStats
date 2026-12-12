@@ -21,10 +21,7 @@
 	},
 	"ServiceWiringFiles": ["src/ServiceWiring.php"],
 	"JobClasses": {
-		"propertySuggesterLocalStatsRebuild": {
-			"class": "MediaWiki\\Extension\\PropertySuggesterLocalStats\\RebuildJob",
-			"services": ["PropertySuggesterLocalStats.TableBuilder"]
-		}
+		"propertySuggesterLocalStatsRebuild": "MediaWiki\\Extension\\PropertySuggesterLocalStats\\RebuildJob"
 	},
 	"config": {
 		"PropertySuggesterLocalStatsMinProbability": {
