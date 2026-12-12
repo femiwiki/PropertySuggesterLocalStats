@@ -23,9 +23,7 @@
 	"JobClasses": {
 		"propertySuggesterLocalStatsRebuild": {
 			"class": "MediaWiki\\Extension\\PropertySuggesterLocalStats\\RebuildJob",
-			"services": [
-				"PropertySuggesterLocalStats.TableBuilder"
-			]
+			"services": ["PropertySuggesterLocalStats.TableBuilder"]
 		}
 	},
 	"config": {
