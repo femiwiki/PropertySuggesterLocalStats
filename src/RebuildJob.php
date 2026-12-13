@@ -23,6 +23,7 @@ class RebuildJob extends Job implements GenericParameterJob {
 
 	public function run(): bool {
 		/** @var TableBuilder $tableBuilder */
+		// phpcs:ignore SlevomatCodingStandard.PHP.ForbiddenClasses -- GenericParameterJob takes no services
 		$tableBuilder = MediaWikiServices::getInstance()
 			->getService( 'PropertySuggesterLocalStats.TableBuilder' );
 		$tableBuilder->rebuild();
